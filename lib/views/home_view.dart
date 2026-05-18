@@ -46,11 +46,21 @@ class HomeView extends StatelessWidget {
                   children: [
                     // gambar
                     Expanded(
-                      child: Image.network(
-                        tvShow.imageMedium!,
-                        fit: BoxFit.cover,
-                        width: double.infinity,
-                      ),
+                      child: tvShow.imageMedium != null
+                          ? Image.network(
+                              tvShow.imageMedium!,
+                              fit: BoxFit.cover,
+                              width: double.infinity,
+                            )
+                          : Container(
+                              color: Colors.grey[800],
+                              child: Center(
+                                child: Icon(
+                                  Icons.broken_image,
+                                  color: Colors.grey,
+                                ),
+                              ),
+                            ),
                     ),
 
                     Padding(

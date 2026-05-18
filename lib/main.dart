@@ -9,6 +9,7 @@ import 'package:tugas_film/views/favorite_view.dart';
 import 'package:tugas_film/views/login_view.dart';
 import 'package:tugas_film/views/main_wrapper.dart';
 import 'package:tugas_film/views/profile_view.dart';
+import 'package:tugas_film/views/register_view.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -19,7 +20,7 @@ void main() async {
 
   Hive.registerAdapter(FavoriteTvShowAdapter());
   await Hive.openBox<FavoriteTvShow>("favorite_tv_shows");
-  
+
   runApp(const MainApp());
 }
 
@@ -38,6 +39,7 @@ class MainApp extends StatelessWidget {
       initialRoute: authController.isLoggedIn.value ? "/home" : "/login",
       getPages: [
         GetPage(name: "/login", page: () => LoginView()),
+        GetPage(name: "/register", page: () => RegisterView()),
         GetPage(name: "/home", page: () => MainWrapper()),
         GetPage(name: "/favorite", page: () => FavoriteView()),
         GetPage(name: "/profile", page: () => ProfileView()),

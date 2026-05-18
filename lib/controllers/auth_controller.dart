@@ -20,9 +20,11 @@ class AuthController extends GetxController {
   }
 
   void login(String user, String password) async {
-    if (user == "maan" && password == "maan") {
-      SharedPreferences prefs = await SharedPreferences.getInstance();
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    final stored = prefs.getString("user_$user");
 
+    if ((stored != null && stored == password) ||
+        (user == "maan" && password == "maan")) {
       await prefs.setBool("isLogin", true);
       await prefs.setString("username", user);
 
@@ -38,6 +40,49 @@ class AuthController extends GetxController {
         backgroundColor: Colors.red,
       );
     }
+  }
+
+  void register(String user, String password, String confirmPassword) async {
+    if (user.isEmpty || password.isEmpty) {
+      Get.snackbar(
+        "Register Gagal!",
+        "Username dan password harus diisi",
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Colors.red,
+      );
+      return;
+    }
+
+    if (password != confirmPassword) {
+      Get.snackbar(
+        "Register Gagal!",
+        "Password dan konfirmasi tidak sama",
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Colors.red,
+      );
+      return;
+    }
+
+    SharedPreferences prefs = await SharedPreferences.getInstance();
+    final key = "user_$user";
+    if (prefs.getString(key) != null) {
+      Get.snackbar(
+        "Register Gagal!",
+        "Username sudah terdaftar",
+        snackPosition: SnackPosition.BOTTOM,
+        backgroundColor: Colors.red,
+      );
+      return;
+    }
+
+    await prefs.setString(key, password);
+    await prefs.setBool("isLogin", true);
+    await prefs.setString("username", user);
+
+    isLoggedIn.value = true;
+    username.value = user;
+
+    Get.offAllNamed('/home');
   }
 
   void logout() async {

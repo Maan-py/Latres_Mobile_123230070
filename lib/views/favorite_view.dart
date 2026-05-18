@@ -4,11 +4,17 @@ import 'package:tugas_film/controllers/favorite_controller.dart';
 import 'package:tugas_film/models/tv_show.dart';
 
 class FavoriteView extends StatelessWidget {
-  final FavoriteController favoriteController = Get.put(FavoriteController());
   FavoriteView({super.key});
 
   @override
   Widget build(BuildContext context) {
+    // Ensure FavoriteController is registered
+    if (!Get.isRegistered<FavoriteController>()) {
+      Get.put(FavoriteController());
+    }
+    final FavoriteController favoriteController =
+        Get.find<FavoriteController>();
+
     return Scaffold(
       appBar: AppBar(title: Text("Daftar Favorit")),
       body: Obx(() {

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:tugas_film/controllers/home_controller.dart';
 import 'package:tugas_film/views/favorite_view.dart';
@@ -6,7 +7,7 @@ import 'package:tugas_film/views/home_view.dart';
 import 'package:tugas_film/views/profile_view.dart';
 
 class MainWrapper extends StatelessWidget {
-  final HomeController homeController = HomeController();
+  final HomeController homeController = Get.find<HomeController>();
 
   final List<Widget> pages = [HomeView(), FavoriteView(), ProfileView()];
   MainWrapper({super.key});

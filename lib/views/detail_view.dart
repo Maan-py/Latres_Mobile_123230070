@@ -40,13 +40,24 @@ class DetailView extends StatelessWidget {
               // Gambar
               Center(
                 child: ClipRRect(
-                  // borderRadius: BorderRadius.circular(16),
-                  child: Image.network(
-                    detailShow.imageOriginal!,
-                    height: 400,
-                    fit: BoxFit.cover,
-                    width: double.infinity,
-                  ),
+                  child: detailShow.imageOriginal != null
+                      ? Image.network(
+                          detailShow.imageOriginal!,
+                          height: 400,
+                          fit: BoxFit.cover,
+                          width: double.infinity,
+                        )
+                      : Container(
+                          height: 400,
+                          color: Colors.grey[800],
+                          child: Center(
+                            child: Icon(
+                              Icons.broken_image,
+                              color: Colors.grey,
+                              size: 48,
+                            ),
+                          ),
+                        ),
                 ),
               ),
               const SizedBox(height: 24),

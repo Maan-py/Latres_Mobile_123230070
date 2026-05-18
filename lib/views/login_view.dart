@@ -81,6 +81,24 @@ class LoginView extends StatelessWidget {
                 ),
                 child: Text("Login", style: TextStyle(fontSize: 20)),
               ),
+              SizedBox(height: 8),
+
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(
+                    "Belum punya akun?",
+                    style: TextStyle(color: Colors.white70),
+                  ),
+                  TextButton(
+                    onPressed: () => Get.offAllNamed('/register'),
+                    child: Text(
+                      'Register',
+                      style: TextStyle(color: Colors.redAccent),
+                    ),
+                  ),
+                ],
+              ),
             ],
           ),
         ),

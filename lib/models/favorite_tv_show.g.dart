@@ -24,13 +24,14 @@ class FavoriteTvShowAdapter extends TypeAdapter<FavoriteTvShow> {
       summary: fields[4] as String,
       imageMedium: fields[5] as String?,
       imageOriginal: fields[6] as String?,
+      owner: fields[7] as String,
     );
   }
 
   @override
   void write(BinaryWriter writer, FavoriteTvShow obj) {
     writer
-      ..writeByte(7)
+      ..writeByte(8)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
@@ -44,7 +45,9 @@ class FavoriteTvShowAdapter extends TypeAdapter<FavoriteTvShow> {
       ..writeByte(5)
       ..write(obj.imageMedium)
       ..writeByte(6)
-      ..write(obj.imageOriginal);
+      ..write(obj.imageOriginal)
+      ..writeByte(7)
+      ..write(obj.owner);
   }
 
   @override
