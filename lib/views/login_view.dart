@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:tugas_film/controllers/auth_controller.dart';
 
-class LoginView extends StatefulWidget {
-  const LoginView({super.key});
+class LoginView extends StatelessWidget {
+  final AuthController authController = Get.find();
 
-  @override
-  State<LoginView> createState() => _LoginViewState();
-}
+  final TextEditingController usernameController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
 
-class _LoginViewState extends State<LoginView> {
+  LoginView({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -30,6 +32,7 @@ class _LoginViewState extends State<LoginView> {
               SizedBox(height: 32),
               TextField(
                 style: TextStyle(color: Colors.white),
+                controller: usernameController,
                 decoration: InputDecoration(
                   labelText: "Username",
                   labelStyle: TextStyle(color: Colors.grey),
@@ -47,6 +50,8 @@ class _LoginViewState extends State<LoginView> {
               SizedBox(height: 32),
               TextField(
                 style: TextStyle(color: Colors.white),
+                controller: passwordController,
+                obscureText: true,
                 decoration: InputDecoration(
                   labelText: "Password",
                   labelStyle: TextStyle(color: Colors.grey),
@@ -63,7 +68,12 @@ class _LoginViewState extends State<LoginView> {
               ),
               SizedBox(height: 30),
               ElevatedButton(
-                onPressed: () {},
+                onPressed: () {
+                  authController.login(
+                    usernameController.text,
+                    passwordController.text,
+                  );
+                },
                 style: ElevatedButton.styleFrom(
                   backgroundColor: Colors.red,
                   foregroundColor: Colors.white,
