@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tugas_film/controllers/auth_controller.dart';
-import 'package:tugas_film/views/home_view.dart';
+import 'package:tugas_film/controllers/home_controller.dart';
 import 'package:tugas_film/views/login_view.dart';
+import 'package:tugas_film/views/main_wrapper.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
   Get.put(AuthController(), permanent: true);
+  Get.put(HomeController(), permanent: true);
   runApp(const MainApp());
 }
 
@@ -25,7 +27,7 @@ class MainApp extends StatelessWidget {
       initialRoute: authController.isLoggedIn.value ? "/home" : "/login",
       getPages: [
         GetPage(name: "/login", page: () => LoginView()),
-        GetPage(name: "/home", page: () => HomeView()),
+        GetPage(name: "/home", page: () => MainWrapper()),
       ],
     );
   }
