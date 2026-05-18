@@ -69,14 +69,14 @@ class FavoriteView extends StatelessWidget {
                       const Icon(Icons.star, color: Colors.amber, size: 16),
                       const SizedBox(width: 4),
                       Text(
-                        "${tvShow.rating} / 10",
+                        "${tvShow.rating}",
                         style: const TextStyle(color: Colors.grey),
                       ),
                     ],
                   ),
                 ),
                 onTap: () {
-                  Get.toNamed("/detail/${tvShow.id}");
+                  Get.toNamed('/detail', arguments: {'id': tvShow.id});
                 },
                 trailing: IconButton(
                   icon: const Icon(Icons.delete, color: Colors.redAccent),
