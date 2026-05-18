@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tugas_film/controllers/detail_controller.dart';
+import 'package:tugas_film/controllers/favorite_controller.dart';
 
 class DetailView extends StatelessWidget {
   final DetailController detailController = Get.put(DetailController());
+  final FavoriteController favoriteController = Get.find<FavoriteController>();
   DetailView({super.key});
 
   @override
@@ -132,14 +134,20 @@ class DetailView extends StatelessWidget {
                             color: Colors.grey[900],
                             borderRadius: BorderRadius.circular(12),
                           ),
-                          child: IconButton(
-                            icon: const Icon(
-                              Icons.favorite_border,
-                              color: Colors.white,
-                              size: 30,
-                            ),
-                            onPressed: () {},
-                          ),
+                          child: Obx(() {
+                            bool isFav = favoriteController.favoriteList.any(
+                              (element) => element.id == detailShow.id,
+                            );
+                            return IconButton(
+                              icon: Icon(
+                                isFav ? Icons.favorite : Icons.favorite_border,
+                                color: isFav ? Colors.red : Colors.white,
+                              ),
+                              onPressed: () {
+                                favoriteController.toggleFavorite(detailShow);
+                              },
+                            );
+                          }),
                         ),
                       ],
                     ),
