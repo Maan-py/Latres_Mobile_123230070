@@ -32,6 +32,9 @@ class HomeView extends StatelessWidget {
             final tvShow = homeController.tvShows[index];
 
             return GestureDetector(
+              onTap: () {
+                Get.toNamed("/detail", arguments: {"id": tvShow.id});
+              },
               child: Card(
                 color: Colors.grey[900],
                 clipBehavior: Clip.antiAlias,

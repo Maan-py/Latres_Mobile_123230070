@@ -2,8 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:tugas_film/controllers/auth_controller.dart';
 import 'package:tugas_film/controllers/home_controller.dart';
+import 'package:tugas_film/views/detail_view.dart';
+import 'package:tugas_film/views/favorite_view.dart';
 import 'package:tugas_film/views/login_view.dart';
 import 'package:tugas_film/views/main_wrapper.dart';
+import 'package:tugas_film/views/profile_view.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -28,6 +31,9 @@ class MainApp extends StatelessWidget {
       getPages: [
         GetPage(name: "/login", page: () => LoginView()),
         GetPage(name: "/home", page: () => MainWrapper()),
+        GetPage(name: "/favorite", page: () => FavoriteView()),
+        GetPage(name: "/profile", page: () => ProfileView()),
+        GetPage(name: "/detail", page: () => DetailView()),
       ],
     );
   }
